@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我们的数字纪念馆</title>
+    <style>
+        :root { --pink: #ffafbd; --red: #ff3b3b; }
+        body { font-family: 'STHeiti', sans-serif; background: linear-gradient(135deg, #ffafbd 0%, #ffc3a0 100%); color: #fff; text-align: center; min-height: 100vh; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .card { background: rgba(255, 255, 255, 0.2); backdrop-filter: blur(10px); padding: 30px; border-radius: 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.1); width: 85%; max-width: 400px; }
+        h1 { font-size: 2em; margin-bottom: 10px; }
+        #timer { font-size: 1.2em; font-weight: bold; background: #fff; color: var(--red); padding: 10px 20px; border-radius: 50px; display: inline-block; margin: 20px 0; }
+        .footer { margin-top: 20px; font-size: 0.8em; opacity: 0.8; }
+        .heart { color: var(--red); font-size: 30px; animation: beat 1s infinite; }
+        @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="heart">❤️</div>
+        <h1>Boy & Girl</h1>
+        <p>已经在一起</p>
+        <div id="timer">计算中...</div>
+        <p>“最好的时光，就是你在身旁”</p>
+    </div>
+    <div class="footer">Since 2024 - 永远</div>
+
+    <script>
+        function updateTimer() {
+            const start = new Date("2024-01-01T00:00:00"); // ⚠️在这里修改你们在一起的日期！格式：YYYY-MM-DD
+            const now = new Date();
+            const diff = now - start;
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            document.getElementById('timer').innerHTML = `${days} 天 ${hours} 小时`;
+        }
+        setInterval(updateTimer, 1000);
+        updateTimer();
+    </script>
+</body>
+</html>
